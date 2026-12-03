@@ -72,7 +72,12 @@ public class Nwss {
 	 */
 	public static final String CSV = System.getProperty("java.io.tmpdir") + "\\" + FOLDER + "\\"
 			+ "CDC_Wastewater_Data_for_SARS-CoV-2.csv";
-	public static final String URL = "https://data.cdc.gov/api/views/j9g8-acpt/rows.csv?accessType=DOWNLOAD";
+	/*
+	 * Socrata retired the legacy rows.csv export in 2026; it answers 410 Gone,
+	 * "feature_deprecated". The v3 export carries the same columns but writes
+	 * numbers with thousands separators, which stripThousands removes.
+	 */
+	public static final String URL = "https://data.cdc.gov/api/v3/views/j9g8-acpt/export.csv";
 
 	public static final Charset CHARSET = Charset.forName("US-ASCII");
 
@@ -92,7 +97,7 @@ public class Nwss {
 	 * Connect and read timeout for every fetch download() makes. A read
 	 * timeout bounds a silence between reads rather than the whole transfer, so
 	 * this is a stall bound and not a deadline: a slow but live download of the
-	 * 269 MB CDC file is unaffected however long it takes. Both endpoints sent
+	 * 330 MB CDC file is unaffected however long it takes. Both endpoints sent
 	 * their first bytes in under a second when timed, so a minute of silence is
 	 * a dead connection rather than a busy server. 60 s is also the stall bound
 	 * library/GitUpdater.java applies to the pango-designation pull, for the
@@ -355,13 +360,22 @@ public class Nwss {
 		}
 	}
 
+	/**
+	 * A CSV number with its thousands separators removed: the v3 export writes
+	 * "4,646,313.7626" and "197,608", which Double.parseDouble and
+	 * Integer.valueOf both reject.
+	 */
+	private static String stripThousands(String s) {
+		return s.replace(",", "");
+	}
+
 	private static Double parseValue(String s) {
 		if (s == null || s.isEmpty()) {
 			return null;
 		}
 		double d;
 		try {
-			d = Double.parseDouble(s);
+			d = Double.parseDouble(stripThousands(s));
 		} catch (NumberFormatException e) {
 			return null;
 		}
@@ -421,7 +435,7 @@ public class Nwss {
 					plant.counties = line.get("counties_served").replace(", ", ",");
 					plant.fips = line.get("county_fips").replace(", ", ",");
 					try {
-						plant.population = Integer.valueOf(line.get("population_served"));
+						plant.population = Integer.valueOf(stripThousands(line.get("population_served")));
 					} catch (NumberFormatException e) {
 						plant.population = null;
 					}

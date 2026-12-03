@@ -42,6 +42,15 @@ ending 2025-09-07. Everything odd about readSewage is a consequence of that
 migration: the successor is per-sample and un-joined, so the reader does the
 per-plant assembly the old metrics table used to hand over.
 
+The file comes from Socrata's v3 export, /api/v3/views/j9g8-acpt/export.csv.
+The legacy /api/views/j9g8-acpt/rows.csv export was retired in 2026 and now
+answers 410 Gone. The v3 export has the same columns, but it writes every
+number with thousands separators ("197,608", "4,646,313.7626"), so
+nwss/Nwss.java strips the commas before parsing a value or a population. A
+number the reader fails to parse is dropped without a word, not reported: a
+value as missing and a population as unknown. So a format change here shows up
+as plants skipped, not as an error.
+
 The staleness window is the cached file's mtime and nothing else, so a download
 must never appear under the cached name before it is finished. nwss/Nwss.java
 download() writes to a sibling .part file and moves it over the target once the
@@ -52,7 +61,7 @@ docs/reference/lineages.txt.
 
 That fetch is bounded by a connect and a read timeout of 60 seconds each. The
 read timeout bounds a silence between reads, not the whole transfer, so a slow
-but live download of the 269 MB CSV runs as long as it needs; what it stops is a
+but live download of the 330 MB CSV runs as long as it needs; what it stops is a
 server that accepts the connection and then goes quiet, which with no timeout
 holds the pool thread, and the run's wait on it, forever. A fetch cut off this
 way fails like any other: the .part file goes and nothing lands under the cached
