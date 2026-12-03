@@ -1,58 +1,80 @@
-# Improvement ideas nobody is working on
+# Ideas
 
-One file per idea: something that would be better than what is here now, with
-a concrete anchor. Not a defect. Something the code gets wrong today is a
-defect however small it is, and it goes to `docs/active/findings/` — this
-directory is never where a bug goes to be softened into a suggestion. What
-belongs here is the other thing a pass turns up: a computation three chart
-builders could share, a figure a chart could carry and does not, a hardcoded
-path that would be better read from somewhere, a rough edge that is a choice
-rather than a mistake.
+One file per idea: something that would be better than what is here now, with a concrete anchor.
+Not a task — nothing here is scheduled or decided. Not a finding — an investigation with a result
+goes to `../findings/`. A bug that nobody has looked into yet is an idea of `kind: bug`; once it
+has a root cause it becomes a finding and this file is deleted in the same edit. An idea with no
+anchor (a file, a route, a command, a screen) does not earn a file: "the UI could be faster" is a
+mood, and a directory of moods is worth nothing in six months.
 
-The body is the entry and nothing else — no heading, no frontmatter, no
-checkbox. A bold one-line claim of what would be better, then the anchor: the
-class, file or chart it is about, named in path form. Then what it would take,
-in a sentence or two, and why it is not a defect: either what the code does now
-is not wrong, or the improvement is a choice somebody still has to make. An
-idea with no concrete anchor does not earn a file. "The charts could be
-prettier" is a mood, and a directory of moods is worth nothing to whoever opens
-it in six months.
+## Shape
 
-Files are named `<yyyy-mm-dd>-<slug>.md`, the date being when the idea was
-recorded, so a plain listing shows how long each has sat. The name is the
-idea: the slug states the claim in a few words, the way a findings slug does,
-because the listing is this directory's only index and a reader should get the
-gist of every entry without opening one —
-`2026-09-09-the-chart-output-folder-cannot-be-set-without-editing-source.md`,
-not `2026-09-09-charts-path.md`. One file each is also what lets two sessions
-record on the same day without touching the same lines, which a shared list
-cannot.
+Files are named `YYYY-MM-DD-<slug>.md`, the date being when the idea was recorded, so a plain
+listing shows how long each has sat. The slug states the claim in a few words, as a findings slug
+does. Frontmatter:
 
-**Record an idea:** is how the maintainer files one. When that phrase turns up
-in conversation, write the entry from their words rather than transcribing
-them — find the anchor, say what it would take, fill it out past the one line
-they gave you — and ask only when the anchor is genuinely unclear.
+```
+---
+date: 2026-10-13
+kind: bug | feature | question | chore
+related: [<file>, ...]        # optional: overlapping ideas that stay separate
+---
+```
 
-## Not a queue
+Body: a title, then what you saw or want and why, in a few lines, with the anchor named in path
+form; steps to reproduce for a bug; gaps under `## Open`. Short — brainstorming that settles into
+a real choice becomes a proposal, not a longer idea.
 
-Nothing drains this directory. No card works it, no pass is scheduled against
-it, and an entry sitting here for months is the resting state rather than a
-stall. That is the whole difference from `docs/active/findings/`, which holds
-defects and has a drain loop pointed at it:
-`docs/skills/resolve-all-findings/SKILL.md` works that one oldest-first and
-every entry there is meant to leave. Nothing of the kind exists here, and
-building one would turn this into a second findings directory holding things
-nobody agreed to do.
+The file ends in at most one block, which is how a reader tells one that is ready from one that is
+waiting or has not been read yet:
 
-Nor is it a substitute for `docs/active/`. An idea becomes work when the
-maintainer promotes it into an active file, and that promotion is the moment
-somebody decided to build it; until then nobody has. The rest are deleted.
-Filing here is a way of not losing a thought, not a way of handing it to
-anyone.
+- `Plan:` — the work is settled and fits one pass; the block is the brief it will be built from.
+- `Question:` with a blank `Answer:` — a choice only the owner can make (whether they want it, which
+  of two shapes, whether it is big enough to become a design doc). The owner fills in `Answer:`
+  whenever they get to it; nothing waits on them.
+- `Waits:` — the owner's deferral: to a trigger it names (a release, a platform change), or, as
+  `Waits: at rest`, until the owner wakes it. Only the owner decides one; the session the owner
+  answered writes it from their quoted words. No pass takes it before then.
 
-## When a doc already has a home for it
+A file with no block is untriaged and nothing builds from it. The `triage` skill reads each
+untriaged file against its anchor and writes one block. The owner may write a block at filing time.
 
-A reference or design doc may carry its own forward-looking section. An idea
-about a subsystem whose doc has one may go there instead, and is usually better
-there, sitting next to the thing it is about. This directory is for the rest:
-ideas with no such home, and whatever an agent files during a pass.
+## Before adding: look for overlap
+
+Duplicates are expected, so a new idea starts with a search, not a file: `grep -ril` the keywords
+across this directory, `../findings/` and `../HANDOFF.md`. Same idea as an existing file: add the
+new detail to that file as a dated `Came up again:` or `New:` line above the block (the
+`brainstorm` skill). Overlapping but distinct: create the file and link both
+ways with `related:`, saying in one line how they differ. A duplicate that slipped in is folded into
+the older file and deleted; git has it.
+
+**Record an idea:** is how the owner files one from conversation. Write the entry from their words
+rather than transcribing them — find the anchor, say what it would take — and ask only when the
+anchor is genuinely unclear.
+
+## What drains it, and on what terms
+
+A pass builds only a `Plan:` or an answered `Question:`, oldest first, and deletes the file in the
+commit that lands the work. A file is deleted for one other reason only: the code already has what
+it asks for, which is a fact about the tree rather than a verdict on the idea. A pass builds a
+`Plan:` or an answered `Question:` only when no `New:` line stands above it and the Question is not
+an offer (`Question: offered`, which the coordinator acts on), and deletes the file only when no
+`Use:` line remains; otherwise it removes the block and the file is untriaged again.
+
+No pass deletes an idea because it judged the idea not worth building. This directory is where the
+owner decides what the project does not do, and a loop that pruned by its own taste would make that
+decision by attrition. "Not worth building" is a `Question:` with a recommendation attached, and the
+owner's no is the deletion. An idea that sits here for months is at rest, not stalled. When the
+listing outgrows a screen, the owner reads the whole of it in one sitting, answers what is asked and
+deletes what they do not want; no agent runs that sitting; the coordinator prints the resting
+ideas for it (`brainstorm` skill, the rest review).
+
+Offered ideas, the Source line and the entries (`Came up again:`, `New:`, `Use:`): the
+`brainstorm` skill.
+
+## Listing
+
+No file here is listed by hand: kind and block are read from the file itself. `--untriaged` shows
+the files with no block; a file that lists as `?` names the field to fix on stderr.
+
+Listed on demand: node .claude/hooks/queue-list.js ideas

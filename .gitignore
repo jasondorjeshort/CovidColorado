@@ -10,3 +10,6 @@ bin
 # skills under .agents/skills. The cards live in docs/skills and are the one
 # copy; a committed symlink does not survive every Windows checkout.
 /.agents/skills
+
+# Claude Code per-machine settings
+.claude/settings.local.json
