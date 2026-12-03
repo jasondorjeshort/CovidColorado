@@ -1,5 +1,12 @@
+---
+date: 2026-09-10
+kind: bug
+---
+
+# An unreadable CDC download ends the run as a success
+
 **A CDC download the reader cannot read ends the whole run with exit status
-0.** `nwss/Nwss.java` readSewage, the catch around the parse, from `fc1a863`
+0.** `src/main/java/nwss/Nwss.java` readSewage, the catch around the parse, from `fc1a863`
 (the delete in it from `2669088`). The same exit is in build(), in the catch
 around each lineage's charts, from `112320a`.
 
@@ -25,18 +32,18 @@ probe covered only the parser's two exceptions.)
 build()'s exit has the same shape. Any exception while building one lineage's
 VocSewage or charts ends the JVM with status 0 while the pool is still drawing
 other charts, skips the remaining lineages, and never reaches
-`library/OpenImage.java`.
+`src/main/java/library/OpenImage.java`.
 
 What it would take is the maintainer's choice, as for the siblings
-`docs/active/findings/2026-09-10-an-unreadable-cov-spectrum-export-ends-the-run-as-a-success.md`
+`docs/ideas/2026-09-10-an-unreadable-cov-spectrum-export-ends-the-run-as-a-success.md`
 and
-`docs/active/findings/2026-09-10-an-unresolvable-name-in-lineages-csv-ends-the-run-as-a-success.md`:
+`docs/ideas/2026-09-10-an-unresolvable-name-in-lineages-csv-ends-the-run-as-a-success.md`:
 exit with a non-zero status, or, in build(), skip the lineage and carry on.
 Keeping the stale CSV until a new one has arrived would let an offline run
 draw from the last good file. The rename-into-place fix that half of it waited
-on has landed in `nwss/Nwss.java` `download()`, so the final name now only ever
+on has landed in `src/main/java/nwss/Nwss.java` `download()`, so the final name now only ever
 holds a complete file; all that is left is for `ensureFileUpdated`'s delete
 before the fetch to move after the download. Not fixed in the review of
-`nwss/Nwss.java` that found it, because each choice changes what a failed run
+`src/main/java/nwss/Nwss.java` that found it, because each choice changes what a failed run
 does, which no normal run shows, and which failures should stop the run is the
 maintainer's call.

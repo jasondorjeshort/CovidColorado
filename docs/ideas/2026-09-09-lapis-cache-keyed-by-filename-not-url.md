@@ -1,8 +1,15 @@
+---
+date: 2026-09-09
+kind: bug
+---
+
+# The LAPIS JSON cache is keyed by a filename, not by the URL it caches
+
 **The LAPIS JSON cache is keyed by a constant filename while the URL it caches
-embeds a date and a field list.** `variants/Lapis.java`, `CACHE_FILE` and the
+embeds a date and a field list.** `src/main/java/variants/Lapis.java`, `CACHE_FILE` and the
 `url` built in `create()`, in the tree as of the LAPIS work.
 
-`CACHE_FILE` is a constant, but the URL handed to `nwss/Nwss.java`
+`CACHE_FILE` is a constant, but the URL handed to `src/main/java/nwss/Nwss.java`
 `ensureFileUpdated` contains `dayToFullDate(fetchFirst)` and the requested
 fields, and `ensureFileUpdated` decides whether to refetch by comparing the
 file's mtime against the TTL alone. It never sees the URL unless it is about to

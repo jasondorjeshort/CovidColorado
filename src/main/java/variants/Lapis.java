@@ -20,7 +20,7 @@ import nwss.Nwss;
  * LAPIS API and turns them into the same kind of Voc a hand-exported
  * cov-spectrum comparison CSV gives: variants named by "X*" query, prevalence
  * inclusive of descendants, 7-day smoothed. That is what lets Voc build() and
- * VocSewage treat the two paths alike. docs/reference/lineages.txt owns the
+ * VocSewage treat the two paths alike. docs/reference/lineages.md owns the
  * constants below and the inclusive-count invariant.
  * <p>
  * This is the open (GenBank) dataset. It is thinner than the GISAID-backed
@@ -71,7 +71,7 @@ public class Lapis {
 	/*
 	 * Reused for TTL_HOURS whatever URL create() builds, so a change to what it
 	 * asks for is not fetched until the file expires; see
-	 * docs/active/findings/2026-09-09-lapis-cache-keyed-by-filename-not-url.md.
+	 * docs/ideas/2026-09-09-lapis-cache-keyed-by-filename-not-url.md.
 	 */
 	public static final String CACHE_FILE = System.getProperty("java.io.tmpdir") + "\\" + Nwss.FOLDER + "\\"
 			+ "lapis-usa-aggregated.json";
@@ -279,7 +279,7 @@ public class Lapis {
 	 * The MIN_SEQUENCES fold in create() runs first and does not consult this
 	 * set, so a pinned lineage under that count is folded into its parent
 	 * before VocSewage can keep it; see
-	 * docs/active/findings/2026-09-10-a-pinned-lineage-is-folded-before-its-pin-applies.md.
+	 * docs/ideas/2026-09-10-a-pinned-lineage-is-folded-before-its-pin-applies.md.
 	 */
 	private static HashSet<Lineage> pins(int emitFirst) {
 		HashSet<Lineage> pinned = new HashSet<>();

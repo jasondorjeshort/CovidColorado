@@ -46,7 +46,7 @@ public class Lineages {
 	 * a stack trace, keeps what was read before it and lets the run go on. A
 	 * name Lineage.get() cannot resolve instead prints a stack trace and exits
 	 * the JVM with status 0, taking every other pool task with it; see
-	 * docs/active/findings/ for the open entry on this.
+	 * docs/ideas/2026-09-10-an-unresolvable-name-in-lineages-csv-ends-the-run-as-a-success.md.
 	 */
 	public static synchronized void build() {
 		if (built) {

@@ -22,7 +22,7 @@ import nwss.Nwss;
 /**
  * One lineage-prevalence dataset: a set of {@link Variant}s over a range of
  * days, from either the LAPIS pull ({@link Lapis#create()}) or cov-spectrum
- * CSVs exported by hand ({@link #create()}). docs/reference/lineages.txt owns
+ * CSVs exported by hand ({@link #create()}). docs/reference/lineages.md owns
  * the two pipelines.
  * <p>
  * Prevalence arrives inclusive of descendants, and each constructor finishes
@@ -176,7 +176,7 @@ public class Voc extends DailyTracker {
 	 * Anything that fails in the read -- a short row, an empty proportion, a
 	 * date that does not parse -- prints a stack trace and exits the program
 	 * with status 0; see
-	 * docs/active/findings/2026-09-10-an-unreadable-cov-spectrum-export-ends-the-run-as-a-success.md.
+	 * docs/ideas/2026-09-10-an-unreadable-cov-spectrum-export-ends-the-run-as-a-success.md.
 	 */
 	public Voc(List<File> files, boolean multiVariant) {
 		isMerger = false;

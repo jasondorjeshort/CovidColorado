@@ -1,4 +1,4 @@
-# Review ledger for docs/skills/review-oldest-java/SKILL.md.
+# Review ledger for .claude/skills/review-oldest-java/SKILL.md.
 #
 # One line per completed pass: an ISO date, a space, and the repository-relative
 # path that was reviewed. Order does not matter; append is fine. Blank lines and

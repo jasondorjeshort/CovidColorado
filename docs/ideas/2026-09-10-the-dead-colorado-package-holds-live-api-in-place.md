@@ -1,28 +1,35 @@
-**Deleting the dead `colorado/` package, and the live members only it
+---
+date: 2026-09-10
+kind: chore
+---
+
+# Deleting the dead colorado package would free the live API it pins in place
+
+**Deleting the dead `src/main/java/colorado/` package, and the live members only it
 uses, would leave the live files describing only what the live program does.**
-Everything in `colorado/` except the entry point in
-`colorado/CovidColorado.java`, plus the members of live files that only that
+Everything in `src/main/java/colorado/` except the entry point in
+`src/main/java/colorado/CovidColorado.java`, plus the members of live files that only that
 package calls.
 
 The review-oldest-java passes of 2026-09-10 traced every file in `colorado/`
 back to `CovidColorado.old()`, which nothing calls, and found the dead code
 pinning live API as it goes:
 
-- `library/ASync.java`: `submit` is called only by `colorado/AbstractChart.java`,
-  and `getExecutions` only by `colorado/ChartMaker.java`.
-- `charts/Charts.java`: `setDelay`, `useMedian`, `valueDesc`, `value` and
+- `src/main/java/library/ASync.java`: `submit` is called only by `src/main/java/colorado/AbstractChart.java`,
+  and `getExecutions` only by `src/main/java/colorado/ChartMaker.java`.
+- `src/main/java/charts/Charts.java`: `setDelay`, `useMedian`, `valueDesc`, `value` and
   `getTodayMarker` have no callers outside `colorado/`; `getIncompleteMarker`
   and `ratio` have no callers at all.
-- `covid/CalendarUtils.java`: `YEAR` is used only in `colorado/`, and
+- `src/main/java/covid/CalendarUtils.java`: `YEAR` is used only in `colorado/`, and
   `dayToJavaDate` only there and in `getTodayMarker` above.
-- `charts/Chart.java`: only `colorado/` constructs one. `nwss/Nwss.java` and
-  `charts/ChartSewage.java` name it only as the type argument of
+- `src/main/java/charts/Chart.java`: only `colorado/` constructs one. `src/main/java/nwss/Nwss.java` and
+  `src/main/java/charts/ChartSewage.java` name it only as the type argument of
   `ASync<Chart>`, and would take `ASync<Void>` just as well.
 
 Each of those is documented, reviewed and kept compiling for code that never
-runs. What it would take: move `main` out of `colorado/CovidColorado.java`
+runs. What it would take: move `main` out of `src/main/java/colorado/CovidColorado.java`
 into a live package and update `build.gradle`'s `mainClass`, delete the rest
-of `colorado/` along with the members above and `charts/Chart.java`, and
+of `colorado/` along with the members above and `src/main/java/charts/Chart.java`, and
 compile. The root `README.md`, which describes the first life, would want a
 line saying the code for it now lives only in history.
 

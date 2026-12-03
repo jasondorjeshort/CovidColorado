@@ -18,7 +18,7 @@ import sewage.All;
  * One {@link Voc} against one sewage series: the Voc's variants merged down to
  * a legend, a fit of log(sewage times prevalence) for each, and the series the
  * lineage charts in charts/ChartSewage.java draw from them.
- * docs/reference/lineages.txt owns the merge rules and where a fit starts.
+ * docs/reference/lineages.md owns the merge rules and where a fit starts.
  * <p>
  * nwss/Nwss.java build() makes one per Voc on the national series, and a second
  * on the Colorado state series for the LAPIS Voc or a single-variant export.

@@ -16,7 +16,7 @@ images.
 It has had two lives and one is running. The entry point is
 `src/main/java/colorado/CovidColorado.java`, whose `main` builds a `src/main/java/nwss/Nwss.java`
 and calls `read()` then `build()`. Everything reached from there (the `nwss`, `sewage`, `variants`,
-`charts`, `myjfreechart` and `library` packages) is the live program. The rest of the `colorado`
+`charts`, `covid`, `myjfreechart` and `library` packages) is the live program. The rest of the `colorado`
 package is the first life, Colorado case data by infection date: kept, unreachable, and described
 by the root `README.md`, which is not maintained.
 
@@ -36,8 +36,9 @@ All hardcoded, written here with `~` for the owner's home directory:
 - Chart output: `~\Downloads\CovidCoCharts`, `TOP_FOLDER` in `src/main/java/charts/Charts.java`.
   Everything is written under its `full` subfolder.
 - Download cache: `CovidBackend` under the system temp directory, created by a static block in
-  `src/main/java/nwss/Nwss.java`. The CDC CSV and the LAPIS JSON live there with staleness windows
-  of 4 hours and 24 hours, so a run within four hours of the last one fetches nothing.
+  `src/main/java/nwss/Nwss.java`. The CDC CSV and the LAPIS JSON live there with staleness
+  windows of 4 hours and 24 hours, so a run within four hours of the last one downloads no data;
+  it still pulls `pango-designation`.
 - `pango-designation` checkout: `~\Downloads\pango-designation`, `GIT_LOCATION` in the same file.
   Every run does a `git pull` there. Its `alias_key.json` and `lineages.csv` are read directly.
 - IrfanView: `C:\Program Files\IrfanView\i_view64.exe`, `IRFANVIEW` in

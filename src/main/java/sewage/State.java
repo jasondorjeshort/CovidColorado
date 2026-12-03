@@ -3,7 +3,7 @@ package sewage;
 /**
  * One state or territory: every plant in it, added directly by
  * {@code nwss/Nwss.java} {@code read()} rather than summed from its counties
- * (docs/reference/wastewater.txt, under AGGREGATION AND THE HIERARCHY). Its
+ * (docs/reference/wastewater.md, under AGGREGATION AND THE HIERARCHY). Its
  * display children are its counties, and its sewage charts show the five most
  * populous, the limit Nwss {@code build()} passes.
  *

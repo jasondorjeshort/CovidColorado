@@ -8,7 +8,7 @@ import covid.CalendarUtils;
 
 /**
  * A set of lineages and a date window, printed as cov-spectrum links for the
- * manual export path (docs/reference/lineages.txt, THE MANUAL PATH): the
+ * manual export path (docs/reference/lineages.md, THE MANUAL PATH): the
  * maintainer opens a link, exports its CSV to the downloads folder, and Voc
  * create() reads it. Its output is console only. Its two callers, Nwss read()
  * for each LEnum and VocSewage getLink(), use nothing it returns beyond what it

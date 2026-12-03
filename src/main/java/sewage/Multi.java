@@ -8,7 +8,7 @@ import nwss.DaySewage;
 /**
  * An aggregate curve: the weighted mean of the normalized plants included into
  * it, each weighted by population and damped where its reporting starts and
- * stops (docs/reference/wastewater.txt, under AGGREGATION AND THE HIERARCHY).
+ * stops (docs/reference/wastewater.md, under AGGREGATION AND THE HIERARCHY).
  * Subclasses supply the name and the chart file; what the curve is, is decided
  * here.
  * <p>

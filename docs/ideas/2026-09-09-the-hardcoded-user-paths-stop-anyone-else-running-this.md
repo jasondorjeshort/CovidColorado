@@ -1,5 +1,12 @@
+---
+date: 2026-09-09
+kind: chore
+---
+
+# The two hardcoded user paths stop anyone else running this program
+
 **The two hardcoded user paths are the only thing stopping this program running
-on another machine.** `charts/Charts.java` `TOP_FOLDER` and `nwss/Nwss.java`
+on another machine.** `src/main/java/charts/Charts.java` `TOP_FOLDER` and `src/main/java/nwss/Nwss.java`
 `GIT_LOCATION`, both absolute paths under one user's downloads folder.
 
 Everything else the program needs it fetches or derives: the CDC CSV and the

@@ -23,7 +23,7 @@ package variants;
  * well-formed name nobody designated becomes a lineage with no sequences,
  * silently. Both lists were last edited in June 2024 and do not cover the
  * lineages circulating in 2026; see
- * docs/active/findings/2026-09-10-the-lineage-lists-miss-most-of-todays-sequences.md.
+ * docs/ideas/2026-09-10-the-lineage-lists-miss-most-of-todays-sequences.md.
  */
 public enum LEnum {
 

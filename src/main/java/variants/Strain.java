@@ -17,7 +17,7 @@ import java.util.HashMap;
 public enum Strain {
 
 	// Hand-maintained. Where they fall short of current data:
-	// docs/active/findings/2026-09-09-strain-buckets-end-at-ba-2-86.md
+	// docs/ideas/2026-09-09-strain-buckets-end-at-ba-2-86.md
 	BA_1("BA.1", "ba.1", "ba.3"),
 	BA_2("BA.2", "ba.2"),
 	BA_5("BA.5", "ba.5", "ba.4"),

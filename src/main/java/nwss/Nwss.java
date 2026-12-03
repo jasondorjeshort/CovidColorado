@@ -37,7 +37,7 @@ import variants.VocSewage;
 /**
  * The live program's wastewater intake and its driver:
  * {@code colorado/CovidColorado.java} main makes one Nwss and calls
- * {@link #read()}, then {@link #build()}. docs/reference/wastewater.txt owns
+ * {@link #read()}, then {@link #build()}. docs/reference/wastewater.md owns
  * what the reader does to the CDC data and why.
  * <p>
  * read() runs the downloads and parsers as tasks on the code pool, waits for
@@ -161,7 +161,7 @@ public class Nwss {
 	 * Returns the file at fileLoc, first fetching it from urlSource with
 	 * {@link #download} if it is missing or was last modified more than hours
 	 * ago. Freshness is judged by the mtime alone: the URL is not compared
-	 * (docs/active/findings/2026-09-09-lapis-cache-keyed-by-filename-not-url.md),
+	 * (docs/ideas/2026-09-09-lapis-cache-keyed-by-filename-not-url.md),
 	 * nor is the file checked for being complete. It does not need to be:
 	 * {@link #download} moves a finished file into place rather than writing to
 	 * this path, so a file here is whole even if another run is fetching it now.
@@ -393,7 +393,7 @@ public class Nwss {
 	 * has renamed, prints a trace, deletes the CSV so the next run fetches it
 	 * again, and ends the JVM with status 0, so the run draws nothing and
 	 * reports success; see
-	 * docs/active/findings/2026-09-10-an-unreadable-cdc-download-ends-the-run-as-a-success.md.
+	 * docs/ideas/2026-09-10-an-unreadable-cdc-download-ends-the-run-as-a-success.md.
 	 */
 	public void readSewage() {
 		System.out.println(CSV);
@@ -550,7 +550,7 @@ public class Nwss {
 					/*
 					 * A blank counties_served splits into one empty name, which
 					 * becomes a county named ""; see
-					 * docs/active/findings/2026-09-10-a-blank-counties-served-makes-a-county-with-no-name.md.
+					 * docs/ideas/2026-09-10-a-blank-counties-served-makes-a-county-with-no-name.md.
 					 */
 					String[] countyNames = c.split(",");
 					for (String county : countyNames) {
@@ -613,7 +613,7 @@ public class Nwss {
 						/*
 						 * Ends the run with status 0 while other chart tasks
 						 * are still drawing; see
-						 * docs/active/findings/2026-09-10-an-unreadable-cdc-download-ends-the-run-as-a-success.md.
+						 * docs/ideas/2026-09-10-an-unreadable-cdc-download-ends-the-run-as-a-success.md.
 						 */
 						e.printStackTrace();
 						System.exit(0);

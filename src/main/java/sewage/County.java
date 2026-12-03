@@ -3,7 +3,7 @@ package sewage;
 /**
  * One county: the plants whose counties_served lists it, each included
  * directly by {@code nwss/Nwss.java} {@code read()} with its population split
- * evenly among the counties it lists (docs/reference/wastewater.txt, under
+ * evenly among the counties it lists (docs/reference/wastewater.md, under
  * AGGREGATION AND THE HIERARCHY). Those plants are also its display children,
  * all of them drawn on its charts, and the county is in turn a display child
  * of its {@link State}.

@@ -18,7 +18,7 @@ import nwss.DaySewage;
 /**
  * One sewage series, a plant's or an aggregate's: one {@link DaySewage} per
  * day index, over the range {@link DailyTracker} keeps. Every sewage chart is
- * drawn from one of these (docs/reference/charts.txt, THE NAMING RULE).
+ * drawn from one of these (docs/reference/charts.md, THE NAMING RULE).
  * <p>
  * A plant's entries are in its own units, and {@link #getNormalizer} puts them
  * on the national scale, a percentage of the pandemic peak. An aggregate's are
@@ -75,7 +75,7 @@ public abstract class Abstract extends DailyTracker {
 	 * The peaks and valleys, used as the chart markers, as the bound on how far
 	 * back makeFitSeries reaches, as how far back a recent chart reaches when
 	 * the last one is over 180 days old, and as VocSewage's fit seed.
-	 * docs/reference/wastewater.txt, under INFLECTIONS AND FIT LINES, has the
+	 * docs/reference/wastewater.md, under INFLECTIONS AND FIT LINES, has the
 	 * design.
 	 *
 	 * Readings are compared with each other, not with the calendar day before

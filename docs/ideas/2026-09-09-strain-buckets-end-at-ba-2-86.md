@@ -1,5 +1,12 @@
+---
+date: 2026-09-09
+kind: bug
+---
+
+# The strain buckets stop at BA.2.86, so per-strain charts misfile 2026 lineages
+
 **The strain buckets stop at BA.2.86, so the per-strain charts misfile 2026
-lineages three different ways.** `variants/Strain.java`, the enum constants and
+lineages three different ways.** `src/main/java/variants/Strain.java`, the enum constants and
 `findStrain(String)`, in the tree as of the LAPIS work.
 
 The buckets are hand-written, and a lineage goes to the most specific one whose
@@ -26,4 +33,4 @@ mechanical change, and the same judgement will be needed again next year. Not
 fixed here because deciding the buckets is the maintainer's call. Whoever takes
 it should consider whether the list can be derived instead: a strain is a
 lineage with enough share and enough descendants, and that is computable from
-the same data the merge loop in `variants/VocSewage.java` already walks.
+the same data the merge loop in `src/main/java/variants/VocSewage.java` already walks.

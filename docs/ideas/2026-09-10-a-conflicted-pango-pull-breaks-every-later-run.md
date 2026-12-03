@@ -1,10 +1,17 @@
-**A pango-designation pull that conflicts leaves markers in the files every later run reads.** `library/GitUpdater.java`, the `git pull` command line in update(), from `4af9078`.
+---
+date: 2026-09-10
+kind: bug
+---
+
+# A conflicted pango-designation pull breaks every later run
+
+**A pango-designation pull that conflicts leaves markers in the files every later run reads.** `src/main/java/library/GitUpdater.java`, the `git pull` command line in update(), from `4af9078`.
 
 update() runs `git pull --no-rebase origin`, so when the checkout's history has
 diverged from origin's, git merges. If that merge conflicts, git writes
 conflict markers into the working tree and fails, and the run goes on to read
 them: a conflict in alias_key.json most likely ends the run in
-`variants/Aliases.java` build(), which exits the JVM on a file it cannot parse,
+`src/main/java/variants/Aliases.java` build(), which exits the JVM on a file it cannot parse,
 and one in lineages.csv puts the marker lines in as rows. Every later pull then
 refuses with "Pulling is not possible because you have unmerged files" and
 exits 128, so the checkout stays broken until someone repairs it by hand. The

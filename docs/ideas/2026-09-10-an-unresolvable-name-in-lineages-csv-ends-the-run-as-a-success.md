@@ -1,4 +1,11 @@
-**An unresolvable name in lineages.csv ends the whole run with exit status 0.** `variants/Lineages.java`, build(), the null check after `Lineage.get`, from `112320a`.
+---
+date: 2026-09-10
+kind: bug
+---
+
+# An unresolvable name in lineages.csv ends the run as a success
+
+**An unresolvable name in lineages.csv ends the whole run with exit status 0.** `src/main/java/variants/Lineages.java`, build(), the null check after `Lineage.get`, from `112320a`.
 
 When `Lineage.get` returns null for a name in pango-designation's
 lineages.csv, build() prints a stack trace and calls `System.exit(0)`. It runs
@@ -17,6 +24,6 @@ choice, if a bad lineages.csv should stop everything.
 
 Latent today: a throwaway probe compiling the current `Aliases` and `Lineage`
 against the checkout resolved all 6,006 distinct names in lineages.csv on
-2026-09-10. Not fixed in the review of `variants/Lineage.java` that found it,
+2026-09-10. Not fixed in the review of `src/main/java/variants/Lineage.java` that found it,
 because it is in another file and the choice between skipping and failing is
 the maintainer's.

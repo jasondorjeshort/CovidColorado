@@ -7,7 +7,7 @@ import nwss.DaySewage;
  * normalizer that puts it on the national baseline's scale.
  * {@code nwss/Nwss.java} readSewage makes one per {@link #id} and sets its
  * readings and metadata; {@link All} fits the normalizer; the aggregates and
- * the charts read the readings through it. docs/reference/wastewater.txt, under
+ * the charts read the readings through it. docs/reference/wastewater.md, under
  * THE NATIONAL BASELINE, has the design.
  * <p>
  * {@link #id} is the plant's identity: source, state, site, sample location and
@@ -17,7 +17,7 @@ import nwss.DaySewage;
  * belonged to more than one plant in the download of 2026-09-10.
  * <p>
  * Several members have no reader. For {@link Source}, see
- * docs/active/findings/2026-09-09-plant-source-enum-is-dead-code.md; the FIPS
+ * docs/ideas/2026-09-09-plant-source-enum-is-dead-code.md; the FIPS
  * ids and coordinates belong to the unfinished geographic aggregate,
  * docs/ideas/2026-09-10-the-abandoned-geo-aggregate-could-be-removed-or-finished.md.
  */

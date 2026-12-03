@@ -42,7 +42,7 @@ import variants.VocSewage;
  * {@code nwss/Nwss.java} build() is the only caller. It runs mkdirs() and
  * reportState() first, then queues createSewage for every series onto its
  * build pool, and from a task on that pool calls buildVocSewageCharts for each
- * Voc. docs/reference/charts.txt owns the naming rule and the axis bounds.
+ * Voc. docs/reference/charts.md owns the naming rule and the axis bounds.
  * <p>
  * The builders run on that pool, many at once. The only static state here is
  * the folder names. What the builders share is the sewage and VocSewage
@@ -261,7 +261,7 @@ public class ChartSewage {
 	 * With {@code targetVariant} null it draws all of them, under SEWAGE_FOLDER
 	 * and named by the sewage's chart filename; given one, it draws that lineage
 	 * alone, under VARIANTS_FOLDER and named by the sewage's getName()
-	 * (docs/reference/charts.txt, LINEAGE CHARTS). With {@code strains} it draws
+	 * (docs/reference/charts.md, LINEAGE CHARTS). With {@code strains} it draws
 	 * a line per Strain in place of the lineages, and only with a legend.
 	 * <p>
 	 * {@code fit} extends each line along its fit to the absolute last day,
@@ -415,7 +415,7 @@ public class ChartSewage {
 		/*
 		 * The exit cannot fire for a failed write, which the save catches and
 		 * prints itself, so the run goes on; see
-		 * docs/active/findings/2026-09-10-a-failed-lineage-chart-write-cannot-reach-its-exit.md.
+		 * docs/ideas/2026-09-10-a-failed-lineage-chart-write-cannot-reach-its-exit.md.
 		 */
 		try {
 			Charts.saveBufferedImageAsPNG(folder, fileName, image);

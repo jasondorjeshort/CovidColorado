@@ -1,10 +1,17 @@
+---
+date: 2026-09-09
+kind: bug
+---
+
+# The CDC intake silently reroutes the Virgin Islands and New York City
+
 **The new CDC intake silently reroutes two jurisdictions: the Virgin Islands
 land in "Other" and New York City folds into New York state.**
-`src/main/resources/regions.csv` against `nwss/StateNames.java`, in the tree as
+`src/main/resources/regions.csv` against `src/main/java/nwss/StateNames.java`, in the tree as
 of the migration to dataset j9g8-acpt.
 
 `StateNames` maps all 53 codes the dataset actually carries, so nothing is
-dropped on the way in. The mismatch is one step later, in `nwss/Regions.java`,
+dropped on the way in. The mismatch is one step later, in `src/main/java/nwss/Regions.java`,
 which looks the full state name up in `regions.csv`:
 
 `vi` maps to "U.S. Virgin Islands" and `regions.csv` has no row of that name,

@@ -12,7 +12,7 @@ import covid.CalendarUtils;
  * {@link Multi#includeSewage} reads a plant's normalizer when it adds the
  * plant, so build must run before any other aggregate includes one.
  * {@code nwss/Nwss.java} read() calls it once, on the main thread, after the
- * parallel reads complete. docs/reference/wastewater.txt, under THE NATIONAL
+ * parallel reads complete. docs/reference/wastewater.md, under THE NATIONAL
  * BASELINE, has the design.
  */
 public class All extends Multi {

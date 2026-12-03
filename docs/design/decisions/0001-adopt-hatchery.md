@@ -74,8 +74,9 @@ no diff (ADR 0019).
 | Path | Reason | Carry-back |
 |---|---|---|
 
-`.claude/rules/java.md` is the project's own file under a base-owned directory: the base ships no
-file at that path, so no update patches it and it needs no row.
+`.claude/rules/java.md`, `.claude/rules/reference-docs.md` and the skill
+`.claude/skills/review-oldest-java/` are the project's own files under base-owned directories: the
+base ships no file at those paths, so no update patches them and they need no row.
 
 ## Consequences
 
@@ -87,5 +88,8 @@ wins. Costs and follow-ups specific to this project:
   disagreement (`docs/README.md` says so in its map).
 - The project has no tests, so the reviewer's read and a real run are the whole of verification;
   the agreement's debug-interface section is met by the program being a command-line batch job.
-- The adoption procedure says to move nothing; removing the five superseded cards in the same
-  commit went beyond it on the owner's instruction.
+- The adoption procedure says to move nothing and to add a skeleton file only where the project
+  lacks it. Removing the five superseded cards and replacing the project's `docs/ideas/README.md`
+  with the base's in the same commit went beyond it on the owner's instruction.
+- `git.push.branches` is `master` and `carry-back/*`: the project's rule that history stays linear
+  on one branch carries over, with the one exception the `carry-back` skill needs.
