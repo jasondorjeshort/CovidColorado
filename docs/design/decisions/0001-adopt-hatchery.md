@@ -75,7 +75,7 @@ no diff (ADR 0019).
 |---|---|---|
 
 `.claude/rules/java.md`, `.claude/rules/reference-docs.md` and the skill
-`.claude/skills/review-oldest-java/` are the project's own files under base-owned directories: the
+`.claude/skills/review-oldest-file/` are the project's own files under base-owned directories: the
 base ships no file at those paths, so no update patches them and they need no row.
 
 ## Consequences

@@ -8,5 +8,5 @@
 # so two passes that each appended a line are not in conflict: keep both. This
 # applies to merges and to a rebase onto a moved origin, and removes the one
 # conflict the review queue generates on its own.
-.claude/skills/review-oldest-java/reviewed.txt merge=union
+.claude/skills/review-oldest-file/reviewed.txt merge=union
 

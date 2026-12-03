@@ -11,7 +11,7 @@ Everything in `src/main/java/colorado/` except the entry point in
 `src/main/java/colorado/CovidColorado.java`, plus the members of live files that only that
 package calls.
 
-The review-oldest-java passes of 2026-09-10 traced every file in `colorado/`
+The file-by-file review passes of 2026-09-10 traced every file in `colorado/`
 back to `CovidColorado.old()`, which nothing calls, and found the dead code
 pinning live API as it goes:
 
