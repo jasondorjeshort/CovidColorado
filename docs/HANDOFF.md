@@ -1,15 +1,12 @@
 # Handoff
 
 Coordinator state. Subagents follow their brief, not this file.
-Updated: 2026-12-03 by main session
+Updated: 2026-12-04 by coder
 
 ## Now
 
-- Hatchery adopted at base `6007288` (ADR 0001) and the pre-adoption docs converted to its layout:
-  defects are `kind: bug` files in `docs/ideas/`, reference docs are Markdown, the old map, cards
-  and path checker are gone, and `review-oldest-file` is a project skill.
-- No code changed beyond doc paths in comments. The owner asked for the push of this work
-  (2026-12-03); `git status -sb` says whether it landed.
+- Hatchery base `173bf9c`: sizes warn and never refuse (base ADR 0030). The adoption and the doc
+  conversion are done; git log has their history. Not pushed until `git status -sb` says so.
 
 ## Next
 
