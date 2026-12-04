@@ -8,7 +8,7 @@ description: Produce the brief that gets work committed by the runner, or pushed
 Normal work is committed by the `runner` from a brief the coordinator writes; the coordinator does
 not stage or commit itself below 50% usage. Wrap-up commits (the handoff, WIP)
 at HOLD or STOP are made by the main session, because the usage gate blocks subagent launches
-but not Bash (a session-meter HOLD is then waited out, not stopped at: `usage-gating.md`).
+but not Bash (a session-meter HOLD is then waited out, not stopped at: `.claude/skills/handoff/hold.md`).
 
 ## Commit via the runner
 
@@ -21,6 +21,8 @@ but not Bash (a session-meter HOLD is then waited out, not stopped at: `usage-ga
    nothing makes `git add` refuse the whole line, staging nothing: keep such a path out of the
    `git add` list and have the brief name it as already staged. A tracked file deleted without
    `git rm` is listed as usual; `git add -- <path>` stages the deletion.
+   A commit that touches `docs/handoff/` (the split shape) first runs `node .claude/hooks/handoff-map.js`
+   and stages `docs/HANDOFF.md` with the streams, so the map's lines match them.
 3. For each commit write the brief:
 
    ```
@@ -69,7 +71,8 @@ The `pusher` pushes, or the main session when the user asked for the push in so 
 the user. Launch a fresh `pusher` for every push; never resume an earlier one to retry. When the
 pusher stops on behind or diverged (check 3), the committing agent under the policy (the `runner`
 in the base) runs `git pull --rebase origin <branch>`; a conflict on the handoff is resolved by
-rewriting the file with the `handoff` skill, any other goes back to whoever wrote the hunk; then
+rewriting the file with the `handoff` skill (a conflict in the generated map's lines: take either
+side, run `node .claude/hooks/handoff-map.js`), any other goes back to whoever wrote the hunk; then
 a fresh pusher. Note the stop in the handoff's Now: it may mean a parallel session; the switch is ADR 0015's, on the day one opens.
 The brief:
 

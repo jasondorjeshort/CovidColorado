@@ -27,7 +27,7 @@ the brief supplies what only this task knows.
 ## Per-agent notes (one line each; the rest is in the agent file)
 
 - architect: say whether the output is a design doc, an ADR, a proposal, or a review; give the
-  line cap.
+  line guideline.
 - critic: use `brief-critic.md` from the `proposal` skill.
 - coder: name the design section and the debug-interface section; say "use the Write tool for
   files with apostrophes"; fill Interface and Dependencies; a surface or cross-module interface
@@ -63,7 +63,9 @@ the brief supplies what only this task knows.
   (a proposal, an ADR, answers to the critic, a design doc, a plan). Fable costs two and a half
   times Opus and five times Sonnet, and a settled edit does not need it.
 - Under 40 lines. If the brief needs more, the task is too big; split it.
-- Do not paste the handoff or design docs into the brief; they are imported or indexed.
+- Do not paste the handoff or design docs into the brief; they are imported or indexed. In the
+  split shape a subagent loads the map, not the streams: when the task needs a stream's state, the
+  brief names the stream file (`docs/handoff/<stream>.md`) for the agent to read.
 - Say which model attribution the commit will carry if the agent's output will be committed by
   someone else.
 - Paths in a brief use forward slashes (`C:/Users/...`) even on Windows: the Bash tool is Git Bash

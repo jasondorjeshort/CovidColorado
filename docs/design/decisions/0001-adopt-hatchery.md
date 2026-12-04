@@ -3,7 +3,7 @@
 Date: 2026-12-03
 Status: accepted
 
-Hatchery base: 60072884005cdd8ffbd62210a6214b9382cfd7e7
+Hatchery base: 173bf9cf7e792f09e6fb416835f2d8c529836957
 Mechanism: Hatchery ADR 0016 (update by patch over the base-owned set) and, for an adoption, ADR 0004.
 
 ## Context
